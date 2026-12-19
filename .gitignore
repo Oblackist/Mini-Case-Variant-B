@@ -1,0 +1,35 @@
+# Compiled binaries and object files
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.dSYM/
+
+# Build directories
+build/
+out/
+cmake-build-*/
+
+# IDE and editor metadata
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary logs and debug outputs
+*.log
+*.tmp
