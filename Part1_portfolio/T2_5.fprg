@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="T2_5"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-28 12:16:01 &#214;&#214;"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzEyOjAzOjU0IMOWw5Y7MzUxNA=="/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzEyOjE2OjAxIMOWw5Y7MTszNjE4"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="x, y, z" type="Integer" array="False" size=""/>
+            <input variable="x"/>
+            <input variable="y"/>
+            <input variable="z"/>
+            <declare name="text" type="String" array="False" size=""/>
+            <assign variable="text" expression="&quot;Bele &#252;&#231;bucaq movcud deyil&quot;"/>
+            <declare name="s" type="Real" array="False" size=""/>
+            <if expression="(abs(x-y) &lt; z &amp;&amp; z &lt; x + y) &amp;&amp; (abs(x-z) &lt; y &amp;&amp; y &lt; x + z) &amp;&amp; (abs(z-y) &lt; x &amp;&amp; x &lt; z + y)">
+                <then>
+                    <declare name="p" type="Real" array="False" size=""/>
+                    <assign variable="p" expression="(x + y + z)/2"/>
+                    <assign variable="s" expression="sqrt(p*(p - x)*(p - y)*(p - z))"/>
+                    <output expression="s" newline="True"/>
+                </then>
+                <else>
+                    <output expression="text" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

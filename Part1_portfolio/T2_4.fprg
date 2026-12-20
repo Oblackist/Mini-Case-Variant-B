@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="T2_2"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-28 12:03:45 &#214;&#214;"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI3OzExOjEzOjU5IMOWUzszMzg3"/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzEyOjAzOjQ1IMOWw5Y7NTszNjI2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="saat" type="Real" array="False" size=""/>
+            <input variable="saat"/>
+            <declare name="seher, gunorta, axsam" type="String" array="False" size=""/>
+            <assign variable="seher" expression="&quot;sabahiniz xeyir&quot;"/>
+            <assign variable="gunorta" expression="&quot;gonortaniz xeyir&quot;"/>
+            <assign variable="axsam" expression="&quot;axsaminiz xeyir&quot;"/>
+            <if expression="saat &lt;&gt; 0 &amp;&amp; 0800 &lt;= saat &amp;&amp; saat &lt;= 1400">
+                <then>
+                    <output expression="seher" newline="True"/>
+                </then>
+                <else>
+                    <if expression="saat &lt;&gt; 0 &amp;&amp; 1400 &lt; saat &amp;&amp; saat &lt;= 2200">
+                        <then>
+                            <output expression="gunorta" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="axsam" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

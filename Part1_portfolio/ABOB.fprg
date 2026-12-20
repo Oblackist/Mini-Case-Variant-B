@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ABOB"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-24 02:39:35 &#214;S"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI0OzAyOjA5OjI1IMOWUzszMzgy"/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI0OzAyOjM5OjM1IMOWUzsxOzM0OTQ="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="x, y, z" type="Real" array="False" size=""/>
+            <input variable="x"/>
+            <input variable="y"/>
+            <while expression="x!=y">
+                <if expression="x&gt;y">
+                    <then>
+                        <assign variable="x" expression="x - y"/>
+                    </then>
+                    <else>
+                        <if expression="x &lt; y">
+                            <then>
+                                <assign variable="y" expression="y - x"/>
+                            </then>
+                            <else>
+                                <assign variable="z" expression="x"/>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <assign variable="z" expression="x"/>
+            </while>
+            <output expression="z" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

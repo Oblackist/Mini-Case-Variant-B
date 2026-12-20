@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="T2_16"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-28 01:05:18 &#214;S"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzEyOjU2OjM5IMOWUzszMzk0"/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzAxOjA1OjE4IMOWUzsxOzM0OTE="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Sd, Su" type="Real" array="False" size=""/>
+            <input variable="Sd"/>
+            <input variable="Su"/>
+            <if expression="Sd &gt;= Su">
+                <then>
+                    <output expression="&quot;yerleser&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;yerlesmez&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

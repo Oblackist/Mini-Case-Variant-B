@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="13th task"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-23 11:32:48 &#214;S"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTIzOzExOjA2OjMwIMOWUzszMzc0"/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTIzOzExOjMyOjQ4IMOWUzsxOzM0OTA="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="x &#601;hm&#601;d y m&#601;mm&#601;d z ayt&#601;n"/>
+            <declare name="n, x, y, z" type="Real" array="False" size=""/>
+            <input variable="n"/>
+            <assign variable="x" expression="n/6"/>
+            <assign variable="y" expression="n/6"/>
+            <assign variable="z" expression="4*n/6"/>
+            <output expression="x" newline="True"/>
+            <output expression="y" newline="True"/>
+            <output expression="z" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

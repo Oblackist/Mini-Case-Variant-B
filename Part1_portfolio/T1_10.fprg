@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="10th task"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-23 10:33:02 &#214;S"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTIzOzA5OjI1OjIyIMOWUzszMzgz"/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTIzOzEwOjMzOjAyIMOWUzsxOzM0ODA="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="x1, x2, x3, y1, y2, y3, s, a, b, c, p" type="Real" array="False" size=""/>
+            <input variable="x1"/>
+            <input variable="y1"/>
+            <input variable="x2"/>
+            <input variable="y2"/>
+            <input variable="x3"/>
+            <input variable="y3"/>
+            <assign variable="a" expression="sqrt((x1-x2)^2+(y1-y2)^2)"/>
+            <assign variable="b" expression="sqrt((x2-x3)^2+(y2-y3)^2)"/>
+            <assign variable="c" expression="sqrt((x1-x3)^2+(y1-y3)^2)"/>
+            <assign variable="p" expression="(a + b + c)/2"/>
+            <assign variable="s" expression="sqrt(p*(p-a)*(p-b)*(p-c))"/>
+            <output expression="s" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

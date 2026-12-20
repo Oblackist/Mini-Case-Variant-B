@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="T2_15"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-28 01:02:57 &#214;S"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzEyOjU4OjA5IMOWUzszMzkz"/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzAxOjAyOjU3IMOWUzsxOzM0OTE="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Sd, Sk, r, a" type="Real" array="False" size=""/>
+            <input variable="r"/>
+            <input variable="a"/>
+            <assign variable="Sd" expression="pi*r^2"/>
+            <assign variable="Sk" expression="a*a"/>
+            <if expression="Sd &gt; Sk">
+                <then>
+                    <output expression="&quot;daire boyukdur&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;kvadrat boyukdur&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

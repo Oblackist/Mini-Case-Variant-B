@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="14th task"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-23 11:40:45 &#214;S"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTIzOzExOjM0OjMxIMOWUzszMzc2"/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTIzOzExOjQwOjQ1IMOWUzsxOzM0ODY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="a1, a2, an, d, n" type="Real" array="False" size=""/>
+            <input variable="a1"/>
+            <input variable="a2"/>
+            <input variable="n"/>
+            <assign variable="d" expression="a2 - a1"/>
+            <assign variable="an" expression="a1 + (n-1)*d"/>
+            <output expression="an" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

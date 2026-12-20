@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flowgorithm fileversion="3.0">
+	<attributes>
+		<attribute name="name" value="18_ilin_esri_ve_onilliyi"/>
+		<attribute name="authors" value=""/>
+		<attribute name="about" value=""/>
+		<attribute name="saved" value="2026-09-26 12:00:00 PM"/>
+		<attribute name="created" value=""/>
+		<attribute name="edited" value=""/>
+	</attributes>
+	<function name="Main" type="None" variable="">
+		<parameters/>
+		<body>
+			<declare name="il" type="Integer" array="False" size=""/>
+			<declare name="esr" type="Integer" array="False" size=""/>
+			<declare name="onillik" type="Integer" array="False" size=""/>
+			<output expression="&quot;Ili daxil edin:&quot;" newline="True"/>
+			<input variable="il"/>
+			<assign variable="esr" expression="(il - 1) / 100 + 1"/>
+			<assign variable="onillik" expression="(il % 100) / 10 + 1"/>
+			<output expression="&quot;Esr: &quot; &amp; esr" newline="True"/>
+			<output expression="&quot;Onillik: &quot; &amp; onillik" newline="True"/>
+		</body>
+	</function>
+</flowgorithm>

@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="T2_11"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-28 11:33:37 &#214;&#214;"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzExOjEwOjQzIMOWw5Y7MzUwOQ=="/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzExOjMzOjM3IMOWw5Y7MTszNjI1"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="x1, x2, x3, x4, x5, x6" type="Real" array="False" size=""/>
+            <do expression="(x1 &lt; 0 || x1 &gt; 9)">
+                <input variable="x1"/>
+            </do>
+            <do expression="(x2 &lt; 0 || x2 &gt; 9)">
+                <input variable="x2"/>
+            </do>
+            <do expression="(x3 &lt; 0 || x3 &gt; 9)">
+                <input variable="x3"/>
+            </do>
+            <do expression="(x4 &lt; 0 || x4 &gt; 9)">
+                <input variable="x4"/>
+            </do>
+            <do expression="(x5 &lt; 0 || x5 &gt; 9)">
+                <input variable="x5"/>
+            </do>
+            <do expression="(x6 &lt; 0 || x6 &gt; 9)">
+                <input variable="x6"/>
+            </do>
+            <if expression="(x1 + x2 + x3) == (x4 + x5 + x6)">
+                <then>
+                    <output expression="&quot;bu bilet xosbext biletdir&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;bu bilet normal biletdir&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="Ucbucaq Daxilinde Noqte"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value="6-ci tapsiriq ucun alqoritm"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="x1, y1, x2, y2, x3, y3, xs, ys" type="Real" array="False" size=""/>
+            <declare name="S, S1, S2, S3" type="Real" array="False" size=""/>
+            <input variable="x1"/>
+            <input variable="y1"/>
+            <input variable="x2"/>
+            <input variable="y2"/>
+            <input variable="x3"/>
+            <input variable="y3"/>
+            <input variable="xs"/>
+            <input variable="ys"/>
+            <assign variable="S" expression="Abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)) / 2.0"/>
+            <assign variable="S1" expression="Abs(xs * (y2 - y3) + x2 * (y3 - ys) + x3 * (ys - y2)) / 2.0"/>
+            <assign variable="S2" expression="Abs(x1 * (ys - y3) + xs * (y3 - y1) + x3 * (y1 - ys)) / 2.0"/>
+            <assign variable="S3" expression="Abs(x1 * (y2 - ys) + x2 * (ys - y1) + xs * (y1 - y2)) / 2.0"/>
+            <if expression="Abs(S - (S1 + S2 + S3)) &lt; 0.00001">
+                <then>
+                    <output expression="&quot;Noqte ucbucagin daxilindedir.&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Noqte ucbucagin xaricindedir.&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

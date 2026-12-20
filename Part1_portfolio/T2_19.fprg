@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flowgorithm fileversion="3.0">
+	<attributes>
+		<attribute name="name" value="19_10_faiz_endirim"/>
+		<attribute name="authors" value=""/>
+		<attribute name="about" value=""/>
+		<attribute name="saved" value="2026-09-26 12:00:00 PM"/>
+		<attribute name="created" value=""/>
+		<attribute name="edited" value=""/>
+	</attributes>
+	<function name="Main" type="None" variable="">
+		<parameters/>
+		<body>
+			<declare name="qiymet" type="Real" array="False" size=""/>
+			<declare name="yeni_qiymet" type="Real" array="False" size=""/>
+			<output expression="&quot;Mehsulun qiymetini daxil edin:&quot;" newline="True"/>
+			<input variable="qiymet"/>
+			<assign variable="yeni_qiymet" expression="qiymet - qiymet * 0.10"/>
+			<output expression="&quot;Endirimden sonraki qiymet: &quot; &amp; yeni_qiymet" newline="True"/>
+		</body>
+	</function>
+</flowgorithm>

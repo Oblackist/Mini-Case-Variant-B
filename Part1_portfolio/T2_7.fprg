@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="T2_7"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-28 10:35:40 &#214;&#214;"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzEwOjIyOjU5IMOWw5Y7MzUxOA=="/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzEwOjM1OjQwIMOWw5Y7MTszNjIw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="m, k, p" type="Real" array="False" size=""/>
+            <input variable="m"/>
+            <input variable="k"/>
+            <input variable="p"/>
+            <if expression="m &gt; k &amp;&amp; k &gt; p">
+                <then>
+                    <output expression="m - p" newline="True"/>
+                </then>
+                <else>
+                    <if expression="m &gt; p &amp;&amp; p &gt; k">
+                        <then>
+                            <output expression="m - k" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="p &gt; m &amp;&amp; m &gt; k">
+                                <then>
+                                    <output expression="p - k" newline="True"/>
+                                </then>
+                                <else>
+                                    <if expression="p &gt; k &amp;&amp; k &gt; m">
+                                        <then>
+                                            <output expression="p - m" newline="True"/>
+                                        </then>
+                                        <else>
+                                            <if expression="k &gt; p &amp;&amp; p &gt; m">
+                                                <then>
+                                                    <output expression="k - m" newline="True"/>
+                                                </then>
+                                                <else>
+                                                    <output expression="k - p" newline="True"/>
+                                                </else>
+                                            </if>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

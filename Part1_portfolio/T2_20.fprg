@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flowgorithm fileversion="3.0">
+	<attributes>
+		<attribute name="name" value="20_is_hecmine_gore_hesablama"/>
+		<attribute name="authors" value=""/>
+		<attribute name="about" value=""/>
+		<attribute name="saved" value="2026-09-26 12:00:00 PM"/>
+		<attribute name="created" value=""/>
+		<attribute name="edited" value=""/>
+	</attributes>
+	<function name="Main" type="None" variable="">
+		<parameters/>
+		<body>
+			<declare name="A" type="Real" array="False" size=""/>
+			<declare name="B" type="Real" array="False" size=""/>
+			<declare name="C" type="Real" array="False" size=""/>
+			<declare name="D" type="Real" array="False" size=""/>
+			<declare name="E" type="Real" array="False" size=""/>
+			<declare name="F" type="Real" array="False" size=""/>
+			<declare name="netice" type="Real" array="False" size=""/>
+			<output expression="&quot;A, B, C, D, E, F qiymetlerini daxil edin:&quot;" newline="True"/>
+			<input variable="A"/>
+			<input variable="B"/>
+			<input variable="C"/>
+			<input variable="D"/>
+			<input variable="E"/>
+			<input variable="F"/>
+			<assign variable="netice" expression="A * B * C * D / (E * F)"/>
+			<output expression="&quot;Netice: &quot; &amp; netice" newline="True"/>
+		</body>
+	</function>
+</flowgorithm>

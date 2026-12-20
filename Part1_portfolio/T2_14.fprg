@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="T2_14"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-28 11:55:42 &#214;&#214;"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzExOjUwOjE3IMOWw5Y7MzUxNA=="/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI4OzExOjU1OjQyIMOWw5Y7MTszNjI1"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="x" type="Real" array="False" size=""/>
+            <input variable="x"/>
+            <if expression="x &lt;= 2">
+                <then>
+                    <output expression="x - 1" newline="True"/>
+                </then>
+                <else>
+                    <if expression="x &gt; 2 &amp;&amp; x &lt; 3">
+                        <then>
+                            <output expression="x*x" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="x &gt;= 3">
+                                <then>
+                                    <output expression="6" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;sertden kenar eded&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

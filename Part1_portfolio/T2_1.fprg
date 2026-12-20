@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="T2_1"/>
+        <attribute name="authors" value="Oblackist"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-09-27 11:12:45 &#214;S"/>
+        <attribute name="created" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI3OzEwOjUyOjM2IMOWUzszMzg0"/>
+        <attribute name="edited" value="T2JsYWNraXN0O0RFU0tUT1AtNUlLMDZOQzsyMDI2LTA5LTI3OzExOjEyOjQ1IMOWUzsxOzM0ODk="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="x, y, z" type="Boolean" array="False" size=""/>
+            <declare name="a" type="Real" array="False" size=""/>
+            <input variable="a"/>
+            <assign variable="x" expression="!(5&lt;1)&amp;&amp;(12&gt;18)"/>
+            <assign variable="y" expression="(a &lt; a + 1) || (12 - 7 &gt; 0)"/>
+            <assign variable="z" expression="((2 &lt;= 2) &amp;&amp; (3 &gt;= 3)) || (15 &gt; 25)"/>
+            <output expression="x" newline="True"/>
+            <output expression="y" newline="True"/>
+            <output expression="z" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
