@@ -16,14 +16,8 @@ Mini-Case-Variant-B/
 ├── README.md
 ├── .gitignore
 ├── part1_portfolio/
-│   ├── linear_linked_list/
-│   │   └── linked_list.cpp
-│   ├── sorting_merge_quick/
-│   │   └── merge_quick.cpp
-│   ├── hashing_open_addressing/
-│   │   └── hash_table.cpp
-│   └── nonlinear_bst_or_graph/
-│       └── bst.cpp
+│  
+│   
 ├── part2_minicase_variant_b/
 │   ├── src/
 │   │   ├── main.cpp
