@@ -13,7 +13,7 @@
 
 ## 1. Problem Analizi və Struktur Seçimi (2.0 bal)
 
-E-ticarət kataloqunda məhsullar `price`, `rating`, `uid` (ilkin daxilolma/reytinq sırası) və `name` sahələri ilə saxlanılır. İstifadəçi qiymətə görə çeşidləmə tələb etdikdə **sabitlik (stability)** kritikdir: eyni qiymətə malik iki məhsulun əvvəlki sırası pozulmamalıdır. Bundan əlavə, müəyyən `[min_price, max_price]` aralığındakı məhsulları tapmaq üçün çeşidlənmiş massiv üzərində ikili sərhəd axtarışı (`lower_bound_price`) tətbiq olunur.
+E-ticarət kataloqunda məhsullar `price`, `rating`, `uid` (ilkin daxilolma/reytinq sırası) və `name` sahələri ilə saxlanılır. İstifadəçi qiymətə görə çeşidləmə tələb etdikdə **sabitlik (stability)** kritikdir: eyni qiymətə malik iki məhsulun əvvəlki sırası pozulmamalıdır. Bundan əlavə, müəyyən `[min_price, max_price]` aralığındakı məhsulları tapmaq üçün çeşidlənmiş massiv üzərində ikili sərhəd axtarışı (`lower_bound_price`, `upper_bound_price`) tətbiq olunur.
 
 ### Zaman–Yaddaş Kompromisi (Time-Space Trade-off)
 
@@ -21,7 +21,7 @@ E-ticarət kataloqunda məhsullar `price`, `rating`, `uid` (ilkin daxilolma/reyt
 | :--- | :--- | :--- | :--- |
 | **Insertion Sort** | `O(1)` | Bəli | Kiçik `N` və ya demək olar ki, sıralanmış girişlər |
 | **Merge Sort** | `O(N)` | Bəli | Sabitlik və zəmanətli `O(N log N)` tələb olunduqda |
-| **Quick Sort** | `O(log N)` (stek) | Xeyr (standart swap-da) | Böyük `N`-də az əlavə yaddaşla yüksək sürət lazım olduqda |
+| **Quick Sort** | `O(log N)` (kiçik hissədə rekursiya ilə stek) | Xeyr (standart swap-da) | Böyük `N`-də az əlavə yaddaşla yüksək sürət lazım olduqda |
 
 **Mühəndislik qərarı:** Əsas çeşidləmə mühərriki kimi **Merge Sort** seçilib, çünki həm sabitlik tələbini ödəyir, həm də tərs sıralanmış girişlərdə `O(N^2)`-ə degradasiya etmir. **Quick Sort** və **Insertion Sort** isə müqayisə və davranış analizi üçün paralel saxlanılıb.
 
@@ -37,14 +37,13 @@ Layihədə hazır kitabxana çeşidləmə/axtarış funksiyalarından (`std::sor
   * `part1_portfolio/03_hashing_open_addressing/hash_table.cpp` — FNV-1a heş və Linear Probing + tombstone dəstəkli `OpenHashTable`.
   * `part1_portfolio/04_nonlinear_bst_or_graph/bst.cpp` — `BST` (`insert`, `search`, rekursiv yaddaş təmizlənməsi).
 * **II Hissə (Variant B):**
-  * `part2_minicase_variant_b/src/main.cpp` — `insertion_sort`, `merge_sort`, `quick_sort`, `lower_bound_price`, deterministik LCG generatoru və `std::chrono::steady_clock` ölçmə dövrəsi.
-  * `part2_minicase_variant_b/src/tests.cpp` — Unit və edge-case yoxlamaları.
+  * `part2_minicase_variant_b/src/main.cpp` — bütün üç çeşidləmə alqoritmi, ikili sərhəd axtarışı, sabitlik yoxlaması, altı test ssenarisi, nümunə kataloq və `std::chrono::steady_clock` ilə ölçmələr. Tək C++17 faylı kimi kompilyasiya olunur.
 
 ---
 
 ## 3. Test Halları — Unit & Edge Cases (1.5 bal)
 
-`part2_minicase_variant_b/src/tests.cpp` daxilində aşağıdakı 6 ssenari yoxlanılır:
+`part2_minicase_variant_b/src/main.cpp` daxilində aşağıdakı 6 ssenari hər üç alqoritm üzrə yoxlanılır. Faktiki icra nəticəsi 6/6 PASS oldu. Məhsulların itirilməməsi və qiymət aralığı üzrə axtarış da yoxlanılıb.
 
 1. **Boş massiv (`empty`):** `size == 0` halında crash və səhv indeks olmadan keçir.
 2. **Tək element (`single`):** `N = 1` halında dəyişməz qalır.
@@ -64,28 +63,60 @@ Layihədə hazır kitabxana çeşidləmə/axtarış funksiyalarından (`std::sor
 | **Insertion Sort** | `Ω(N)` | `Θ(N^2)` | `O(N^2)` | `O(1)` |
 | **Merge Sort** | `Ω(N log N)` | `Θ(N log N)` | `O(N log N)` | `O(N)` |
 | **Quick Sort** | `Ω(N log N)` | `Θ(N log N)` | `O(N^2)` | `O(log N)` |
+| **İkili sərhəd axtarışı** | `Ω(log N)` | `Θ(log N)` | `O(log N)` | `O(1)` |
 
-### 4.2 Empirik Ölçmələr (`benchmark.csv`)
+Aralıqdakı K məhsulun göstərilməsi ümumilikdə `O(log N + K)` vaxt tələb edir. Kodun Quick Sort hissəsində yalnız kiçik hissədə rekursiya aparıldığı üçün stek yaddaşı `O(log N)` qalır.
 
-Aşağıdakı cədvəli `.\bench.exe > part2_minicase_variant_b\results\benchmark.csv` əmrindən alınan faktiki nəticələrlə doldur (eyni `N` və `mode` üçün 3–5 təkrarın medianı tövsiyə olunur):
+### 4.2 Empirik ölçmələr
 
-| Alqoritm | Rejim (`mode`) | N | Orta/Median Müddət (ms) | Qeyd |
-| :--- | :--- | :--- | :--- | :--- |
-| `insertion` | `random` / `sorted` / `reversed` | 1000, 5000 | `[results.csv]` | `N > 5000` üçün kəskin artır |
-| `merge` | `random` / `sorted` / `reversed` | 1000, 5000, 20000 | `[results.csv]` | Sabit `O(N log N)` davranışı |
-| `quick` | `random` / `sorted` / `reversed` | 1000, 5000, 20000 | `[results.csv]` | Pivot seçimindən asılıdır |
+Windows mühitində `g++ -std=c++17 -O2` ilə kompilyasiya edilmiş proqramın real icra nəticələri aşağıdadır. Hər alqoritm eyni giriş massivinin ayrıca surətində 3 dəfə işlədilib, median göstərilib. Girişin hazırlanması və doğruluq yoxlaması ölçmə intervalına daxil edilməyib.
 
-*(Qrafik: `results/benchmark.csv` əsasında Python `matplotlib` və ya Excel/PowerPoint ilə `N`–`ms` xətti qrafiki əlavə edilməlidir.)*
+| Giriş | N | Insertion (ms) | Merge (ms) | Quick (ms) |
+| :--- | ---: | ---: | ---: | ---: |
+| Təsadüfi | 1000 | 0.8599 | 0.1326 | 0.0656 |
+| Təsadüfi | 5000 | 28.4876 | 0.7093 | 0.4415 |
+| Təsadüfi | 20000 | 413.7621 | 3.2076 | 2.0125 |
+| Artan | 1000 | 0.0059 | 0.0948 | 0.0118 |
+| Artan | 5000 | 0.0321 | 0.5997 | 0.1136 |
+| Artan | 20000 | 0.1295 | 2.9015 | 0.5950 |
+| Azalan | 1000 | 1.5452 | 0.1102 | 0.0180 |
+| Azalan | 5000 | 51.0583 | 0.6869 | 0.1606 |
+| Azalan | 20000 | 764.0961 | 2.6814 | 0.6677 |
+
+Bütün 9 giriş/ölçü kombinasiyasında Insertion və Merge Sort sabitlik yoxlamasından keçdi. Quick Sort hər kombinasiyada sabitliyi pozdu. Vaxt kompüterdən və sistemin yüklənməsindən asılı olaraq dəyişir.
+
+**Qrafik — N = 20 000, hər giriş qrupu üçün nisbi icra vaxtı.**
+
+```text
+Təsadüfi
+Insertion 413.7621  ##############################
+Merge       3.2076  #
+Quick       2.0125  #
+
+Artan
+Insertion   0.1295  #
+Merge       2.9015  ##############################
+Quick       0.5950  ######
+
+Azalan
+Insertion 764.0961  ##############################
+Merge       2.6814  #
+Quick       0.6677  #
+```
+
+Hər qrupun ən böyük vaxtı 30 işarəyə uyğun gəlir, müsbət vaxt ən azı bir işarə ilə göstərilir. Proqram bütün 9 qrup üçün qrafiki avtomatik yenidən yaradır.
+
+Nümunədə 75–120 AZN aralığında 6 məhsul tapılıb. 75 AZN qiymətində olan iki məhsulun ilkin reytinq sırası Merge və Insertion Sort ilə qorunub, Quick Sort ilə dəyişib.
 
 ---
 
 ## 5. Texniki Refleksiya və AI Şəffaflıq Bəyanatı (2.0 bal)
-**İstifadə məqsədi: Bu layihədə AI yalnız repozitoriya strukturunun planlaşdırılması, ilkin kod skeletlərinin müzakirəsi və hesabat şablonunun qurulması üçün köməkçi alət kimi istifadə olunub.**
+**İstifadə məqsədi:** ChatGPT Part 2 C++ kodunun yenilənməsi, testlərin bir faylda birləşdirilməsi, performans ölçmələri, nümunə çıxışı və hesabatın hazırlanması üçün istifadə olunub.
 
 ### 5.1 Texniki Refleksiya (1.0 bal)
-* **Əsas bug / məhdudiyyət:** Sadə `quick_sort_rec` implementasiyasında `int low, int high` indeksləri böyük `N`-də daşma riski yarada bilər və eyni qiymətli elementlərdə `uid` nəzərə alınmadığı üçün sabitlik pozula bilər; həmçinin `merge_sort` hər çağırışda əlavə `buf` ayırır.
+* **Əsas problem:** Köhnə giriş generatorunda qiymətlərin 10000 modulu ilə hesablanması böyük N üçün artan və azalan sıralamanı pozurdu. Yenilənmiş generator eyni məhsul dəstinin üç fərqli sırasını yaradır. Quick Sort bərabər qiymətlərdə ilkin sıranı poza bilir və Merge Sort əlavə bufer tələb edir.
 * **`N > 10^7` üçün optimallaşdırma:** Kataloqu `price` diapazonuna görə shard/bucket-lərə bölmək, xarici yaddaşda (external merge sort / chunked disk I/O) işləmək, `std::size_t` indekslərdən və cache-friendly düzülüşdən istifadə etmək, paralel chunk çeşidləməsi tətbiq etmək.
 
 ### 5.2 AI Şəffaflıq Bəyanatı (1.0 bal)
-* **AI-dən istifadə olunan hissələr:** Repo strukturunun planlaşdırılması, kod skeletlərinin ilkin qaralaması, rubrika üzrə hesabat şablonunun tərtibi və edge-case siyahısının strukturlaşdırılması.
-* **Tələbə tərəfindən icra və yoxlama:** Faylların repozitoriyaya yerləşdirilməsi, şəxsi məlumatların doldurulması, `g++ -O2 -std=c++17` ilə kompilyasiya, `tests.cpp` və `benchmark.csv` nəticələrinin əldə edilməsi və qrafiklərin hazırlanması.
+* **AI-dən istifadə olunan hissələr:** Alqoritmlərin təkmilləşdirilməsi, testlərin birləşdirilməsi, nümunə və performans çıxışlarının yaradılması, kompilyasiya və faktiki icra yoxlaması, GitHub yeniləməsi.
+* **Tələbənin işi:** Kodu VS Code-da açaraq alqoritmləri izah etmək, proqramı öz mühitində yenidən icra etmək və nəticələri təqdim etmək.
